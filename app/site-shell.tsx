@@ -15,6 +15,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <Link href="/compress-to-200kb">200KB</Link>
           <Link href="/gif-compressor">GIF</Link>
           <Link href="/image-resizer">Resize</Link>
+          <Link href="/mcp">MCP</Link>
         </nav>
         <a className="source-link" href="https://buymeacoffee.com/jalsmidaw" target="_blank" rel="noreferrer"><Coffee size={16} /> Buy me a coffee</a>
       </header>
