@@ -1,6 +1,7 @@
-import { ArrowRight, Coffee, ImageDown, LockKeyhole, ScanSearch } from "lucide-react";
+import { ArrowRight, ImageDown, LockKeyhole, ScanSearch } from "lucide-react";
 import Link from "next/link";
-import { pagePath, productPages, SITE_URL, type ProductPage } from "./product-config";
+import { MCP_REPO, pagePath, productPages, SITE_URL, type ProductPage } from "./product-config";
+import { SiteShell } from "./site-shell";
 import { WebCompressor } from "./web-compressor";
 
 export function ProductToolPage({ page }: { page: ProductPage }) {
@@ -31,22 +32,8 @@ export function ProductToolPage({ page }: { page: ProductPage }) {
   ];
 
   return (
-    <>
+    <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="site-header">
-        <Link className="wordmark" href="/" aria-label="Compress100 home">
-          <span className="wordmark-icon"><ImageDown size={19} /></span>
-          <strong>Compress100</strong>
-        </Link>
-        <nav aria-label="Image compression tools">
-          <Link href="/">100KB</Link>
-          <Link href="/compress-to-50kb">50KB</Link>
-          <Link href="/compress-to-200kb">200KB</Link>
-          <Link href="/gif-compressor">GIF</Link>
-          <Link href="/image-resizer">Resize</Link>
-        </nav>
-        <a className="source-link" href="https://buymeacoffee.com/jalsmidaw" target="_blank" rel="noreferrer"><Coffee size={16} /> Buy me a coffee</a>
-      </header>
 
       <main className="product-main">
         <section className="tool-intro">
@@ -98,6 +85,25 @@ export function ProductToolPage({ page }: { page: ProductPage }) {
           </div>
         </section>
 
+        {page.slug === "" && (
+          <section className="mcp-feature content-section">
+            <header>
+              <span className="section-label">FOR DEVELOPERS &middot; OPEN SOURCE</span>
+              <h2>Let Your AI Agent Compress Images</h2>
+              <p>Set a file size limit in your AI coding assistant. SquooshFit MCP compresses images locally, without uploads or API keys.</p>
+              <div className="mcp-actions">
+                <Link href="/mcp">Explore MCP Server <ArrowRight size={16} /></Link>
+                <a href={MCP_REPO}>View on GitHub &#8599;</a>
+              </div>
+            </header>
+            <div className="mcp-terminal">
+              <strong>SquooshFit MCP / Example</strong>
+              <p>&gt; Make this screenshot fit under 100 KB. Keep the dimensions and save it as WebP.</p>
+              PNG 1.62 MB &rarr; WebP 99.57 KB<br />93.86% smaller &middot; 706 &times; 1442 px
+            </div>
+          </section>
+        )}
+
         <section className="faq-section">
           <header><span className="section-label">FAQ</span><h2>About {page.keyword}</h2></header>
           <div>
@@ -106,11 +112,7 @@ export function ProductToolPage({ page }: { page: ProductPage }) {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div><strong>Compress100</strong><span>Private image compression in your browser.</span></div>
-        <p>Based on <a href="https://github.com/amiaoapp/PicLite">PicLite</a>. Licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a>. <a href="https://github.com/amiaoapp/PicLite">Source code</a>.</p>
-      </footer>
-    </>
+    </SiteShell>
   );
 }
 

@@ -1,4 +1,5 @@
 export const SITE_URL = "https://compress100.com";
+export const MCP_REPO = "https://github.com/jalsmida321/squooshfit-mcp";
 
 export type ProductPage = {
   slug: "" | "gif-compressor" | "compress-to-50kb" | "compress-to-200kb" | "image-resizer";
